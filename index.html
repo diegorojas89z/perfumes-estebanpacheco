@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Esteban Pacheco - Essencia — Perfumes</title>
+  <meta name="description" content="Landing page de perfumes — Sección Principal, Nuestros Perfumes, Historia/Filosofía, Testimonios y Contacto/Newsletter." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#d6a86a; --muted:#9aa4b2; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px;
+      --radius:16px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#08101a 0%, #0f1724 100%);color:#e6eef6}
+    a{color:inherit;text-decoration:none}
+    header{backdrop-filter: blur(6px);position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(6,10,15,0.6), rgba(6,10,15,0.3));border-bottom:1px solid rgba(255,255,255,0.03)}
+    .container{max-width:var(--maxw);margin:0 auto;padding:24px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffdca6);display:flex;align-items:center;justify-content:center;color:#101018;font-weight:700}
+    nav ul{display:flex;gap:14px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{padding:8px 10px;border-radius:10px;color:var(--muted);font-weight:600}
+    nav a:hover{color:white;background:var(--glass)}
+
+    /* Hero */
+    .hero{min-height:70vh;display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:64px 0}
+    .hero .eyebrow{color:var(--accent);font-weight:700;letter-spacing:1px}
+    .hero h1{font-size:44px;margin:12px 0 10px;line-height:1.02}
+    .hero p{color:var(--muted);max-width:52ch}
+    .cta-row{display:flex;gap:12px;margin-top:18px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#f6d49d);color:#081018}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,0.03)}
+    .perfumes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .perfume{display:flex;gap:12px;align-items:center}
+
+    /* Sections */
+    section{padding:64px 0}
+    h2{margin:0 0 18px}
+    .muted{color:var(--muted)}
+
+    /* Our Perfumes */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);min-height:220px;display:flex;flex-direction:column;gap:10px}
+    .card img{width:100%;height:120px;object-fit:cover;border-radius:10px}
+
+    /* Philosophy */
+    .philo{display:flex;gap:22px;align-items:center}
+    .philo .text{max-width:56ch}
+
+    /* Testimonials */
+    .testi-wrap{display:flex;gap:16px;align-items:center}
+    .testimonial{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);max-width:540px}
+    .stars{color:var(--accent);font-weight:800}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:20px}
+    .newsletter{background:var(--card);padding:18px;border-radius:12px}
+    form input, form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{padding:24px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;min-height:60vh}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .cards{grid-template-columns:1fr}
+      nav ul{display:none}
+      .logo{width:40px;height:40px}
+      header .container{padding:12px}
+      .hero h1{font-size:32px}
+    }
+
+    /* tiny utilities */
+    .center{display:flex;align-items:center;justify-content:center}
+    .chip{background:var(--glass);padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">E</div>
+        <div>
+          <div style="font-weight:800">Essencia</div>
+          <div class="small">Perfumes artesanales</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#nuestros">Nuestros Perfumes</a></li>
+          <li><a href="#filosofia">Historia</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Sección Principal (Hero) -->
+    <section class="hero" id="inicio" aria-label="Sección principal">
+      <div>
+        <div class="eyebrow">NUEVO LANZAMIENTO</div>
+        <h1>Descubre aromas que cuentan historias</h1>
+        <p>Essencia crea fragancias artesanales con notas únicas: cítricos frescos, maderas cálidas y flores de recuerdo. Diseñadas para quienes buscan identidad en cada gota.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="scrollToSection('nuestros')">Ver Perfumes</button>
+          <a class="btn btn-ghost" href="#contacto">Suscríbete</a>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div class="chip">Entrega gratuita sobre $50</div>
+          <div class="small">Prueba muestras por 7 días</div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-hidden="false">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:800">Colección Aurora</div>
+              <div class="small">Edición Limitada</div>
+            </div>
+            <div style="font-weight:800;color:var(--accent)">$150.000</div>
+          </div>
+
+          <div class="perfumes-grid">
+            <div class="perfume"><img src="images perfume aura 1.jpg" alt="Perfume 1" style="width:64px;height:64px;border-radius:8px;object-fit:cover"/><div>
+              <div style="font-weight:700">Aura</div>
+              <div class="small">Florales & Cítricos</div>
+            </div></div>
+            <div class="perfume"><img src="images de perfumero aura 2.jpg" alt="Perfume 2" style="width:64px;height:64px;border-radius:8px;object-fit:cover"/><div>
+              <div style="font-weight:700">Sedna</div>
+              <div class="small">Ámbar & Vainilla</div>
+            </div></div>
+            <div class="perfume"><img src="perfume aura 3.jpg" alt="Perfume 3" style="width:64px;height:64px;border-radius:8px;object-fit:cover"/><div>
+              <div style="font-weight:700">Noctis</div>
+              <div class="small">Maderas & Especias</div>
+            </div></div>
+            <div class="perfume"><img src="brumaaaaaaaaaaa.jpg" alt="Perfume 4" style="width:64px;height:64px;border-radius:8px;object-fit:cover"/><div>
+              <div style="font-weight:700">Bruma</div>
+              <div class="small">Fresco & Marino</div>
+            </div></div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+            <div class="small">Envío en 24-48h</div>
+            <button class="btn" onclick="scrollToSection('contacto')">Pedir muestra</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Nuestros Perfumes -->
+    <section id="nuestros" aria-label="Nuestros Perfumes">
+      <h2>Nuestros Perfumes</h2>
+      <p class="muted">Colecciones diseñadas con ingredientes seleccionados cuidadosamente. Cada perfume tiene su propia historia y carácter.</p>
+      <div class="cards" style="margin-top:18px">
+        <article class="card">
+          <img src="prfume aurora.jpg" alt="Frasco 1"/>
+          <div style="font-weight:800">Aurora</div>
+          <div class="small">Notas principales: bergamota, rosa, almizcle. Ideal para el día y ocasiones especiales.</div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">$38</div>
+            <button class="btn btn-primary" onclick="addToCart('Aurora')">Comprar</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="sedna perfumeee.webp" alt="Frasco 2"/>
+          <div style="font-weight:800">Sedna</div>
+          <div class="small">Notas principales: vainilla, sándalo, almendra. Cálido y envolvente.</div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">$42</div>
+            <button class="btn btn-primary" onclick="addToCart('Sedna')">Comprar</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images noctis.jpg" alt="Frasco 3"/>
+          <div style="font-weight:800">Noctis</div>
+          <div class="small">Notas principales: cedro, pimienta, ámbar. Perfecto para la noche.</div>
+          <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">$45</div>
+            <button class="btn btn-primary" onclick="addToCart('Noctis')">Comprar</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Historia / Filosofía -->
+    <section id="filosofia" aria-label="Historia y filosofía">
+      <h2>Nuestra Historia y Filosofía</h2>
+      <div class="philo" style="margin-top:18px">
+        <div class="text">
+          <p class="muted">Essencia nace de la pasión por los aromas auténticos y la memoria sensorial. Trabajamos en pequeños lotes, priorizando ingredientes sostenibles y proveedores locales. Creemos que un perfume debe evocar un momento, no sólo oler bien.</p>
+          <ul class="small" style="margin-top:12px">
+            <li>Producción responsable y empaques reciclables.</li>
+            <li>Ingredientes naturales cuando es posible.</li>
+            <li>Diseño de fragancias atemporal y elegante.</li>
+          </ul>
+        </div>
+        <div style="flex:1;display:flex;justify-content:center">
+          <img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?auto=format&fit=crop&w=800&q=60" alt="Historia" style="width:100%;max-width:420px;border-radius:12px;object-fit:cover"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios / Reseñas -->
+    <section id="testimonios" aria-label="Testimonios">
+      <h2>Testimonios</h2>
+      <p class="muted">Lo que dicen nuestros clientes</p>
+      <div class="testi-wrap" style="margin-top:18px">
+        <div class="testimonial" id="testi-1">
+          <div class="stars">★★★★★</div>
+          <p style="margin-top:8px">"Aurora se convirtió en mi firma. Refresca mi día y dura horas. Excelente calidad."</p>
+          <div class="small" style="margin-top:10px">— Camila R., Santiago</div>
+        </div>
+
+        <div class="testimonial" id="testi-2" style="display:none">
+          <div class="stars">★★★★★</div>
+          <p style="margin-top:8px">"Sedna es cálido, perfecto para invierno. El empaque es precioso."</p>
+          <div class="small" style="margin-top:10px">— Javier M., Concepción</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+          <div class="small">Clientes satisfechos: <strong>98%</strong></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="prevTestimonial()">◀</button>
+            <button class="btn" onclick="nextTestimonial()">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto / Newsletter -->
+    <section id="contacto" aria-label="Contacto y Newsletter">
+      <h2>Contacto & Newsletter</h2>
+      <p class="muted">Suscríbete para recibir ofertas y novedades. Escríbenos si quieres colaborar o pedir muestras.</p>
+      <div class="contact-grid" style="margin-top:18px">
+        <div>
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <label class="small">Nombre</label>
+            <input type="text" id="name" required placeholder="Tu nombre" />
+            <label class="small" style="margin-top:8px">Correo</label>
+            <input type="email" id="email" required placeholder="tu@correo.com" />
+            <label class="small" style="margin-top:8px">Mensaje</label>
+            <textarea id="message" rows="5" placeholder="Hola, quisiera..." ></textarea>
+            <div style="margin-top:8px;display:flex;gap:10px">
+              <button class="btn btn-primary" type="submit">Enviar Mensaje</button>
+              <button class="btn btn-ghost" type="button" onclick="clearContact()">Limpiar</button>
+            </div>
+            <div id="contactResult" class="small" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <aside class="newsletter">
+          <div style="font-weight:800">Newsletter</div>
+          <div class="small" style="margin-top:6px">Recibe un 10% en tu primera compra.</div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <input id="newsEmail" type="email" placeholder="tu@correo.com" />
+            <button class="btn btn-primary" onclick="subscribeNewsletter()">Suscribir</button>
+          </div>
+          <div id="newsResult" class="small" style="margin-top:8px"></div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>© 2025 Essencia — Hecho con cuidado</div>
+      <div class="small">Políticas • Términos • Envíos</div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll helper
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    // Simple add to cart demo
+    function addToCart(name){
+      alert(name + ' agregado al carrito (demo)');
+    }
+
+    // Testimonials simple carousel
+    let testiIndex = 1;
+    function showTesti(i){
+      const a = document.querySelectorAll('#testimonios .testimonial');
+      if(a.length===0) return;
+      if(i > a.length) testiIndex = 1;
+      if(i < 1) testiIndex = a.length;
+      a.forEach((el, idx)=> el.style.display = (idx+1===testiIndex)? 'block' : 'none');
+    }
+    function nextTestimonial(){ testiIndex++; showTesti(testiIndex);} 
+    function prevTestimonial(){ testiIndex--; showTesti(testiIndex);} 
+    showTesti(testiIndex);
+
+    // Contact form (demo - no backend)
+    function submitContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const out = document.getElementById('contactResult');
+      if(!name || !email){ out.innerText = 'Por favor completa nombre y correo.'; return; }
+      out.innerText = 'Gracias ' + name + '! Recibimos tu mensaje.';
+      // simulamos limpieza
+      document.getElementById('contactForm').reset();
+    }
+    function clearContact(){ document.getElementById('contactForm').reset(); document.getElementById('contactResult').innerText=''; }
+
+    // Newsletter
+    function subscribeNewsletter(){
+      const em = document.getElementById('newsEmail').value.trim();
+      const out = document.getElementById('newsResult');
+      if(!em || !em.includes('@')){ out.innerText = 'Ingrese un correo válido.'; return; }
+      out.innerText = 'Gracias! Te llegara un correo de confirmación (demo).';
+      document.getElementById('newsEmail').value='';
+    }
+
+    // Small accessibility: enable Enter to subscribe
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ const focused = document.activeElement; if(focused && focused.id === 'newsEmail'){ subscribeNewsletter(); } }
+    });
+  </script>
+</body>
+</html>
